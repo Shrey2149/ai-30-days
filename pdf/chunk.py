@@ -1,9 +1,10 @@
 from pypdf import PdfReader
 
-reader = PdfReader("/Users/shreymittal/Desktop/ai-30-days/pdf/Resume-ShreyMittal (1).pdf")
-text = "\n".join(page.extract_text() or "" for page in reader.pages)
-print(len(reader.pages), " pages ", len(text), " characters")
-print(text[:500])
+def load_pdf(path):
+    reader = PdfReader(path)
+    text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    return text
+
 
 def fixed_chunks(text, size=500, overlap=100):
     chunks = []
@@ -25,8 +26,10 @@ def para_chunks(text,max_size = 500):
         chunks.append(current)
     return chunks
 
+text = load_pdf('/Users/shrey.mittal/Desktop/ai-30-days/pdf/Sale_Callout_PRD.pdf')
 a = fixed_chunks(text)
 b = para_chunks(text)
+
 print("Fixed:", len(a), "chunks | Paragraph:", len(b), "chunks")
 print("--- Fixed #3 ---\n", a[4])
 print("--- Paragraph #3 ---\n", b[0])
