@@ -1,7 +1,7 @@
 import chromadb
 from pdf.chunk import fixed_chunks, load_pdf
 
-PDF = "/Users/shrey.mittal/Desktop/ai-30-days/pdf/Sale_Callout_PRD.pdf"
+PDF = "/Users/shreymittal/Desktop/ai-30-days/pdf/Resume-ShreyMittal (1).pdf"
 text = load_pdf(PDF)
 chunks = fixed_chunks(text)
 
@@ -16,7 +16,7 @@ collection.upsert(
 print("Stored:", collection.count())
 
 question = "What is the capital of France?"
-res = collection.query(query_texts = [question], n_results=3, where={"chunk": {"$lt": 5}})  #makes the question also in a form of vector and compares it with vectors of the chunks
+res = collection.query(query_texts = [question], n_results=3)  #makes the question also in a form of vector and compares it with vectors of the chunks
 
 for doc,meta,dist in zip(res["documents"][0], res["metadatas"][0], res["distances"][0]):
     print(f"[chunk {meta['chunk']}] dist={dist:.3f}\n{doc[:300]}\n---")

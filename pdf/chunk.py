@@ -26,7 +26,7 @@ def para_chunks(text,max_size = 500):
         chunks.append(current)
     return chunks
 
-text = load_pdf('/Users/shrey.mittal/Desktop/ai-30-days/pdf/Sale_Callout_PRD.pdf')
+text = load_pdf('/Users/shreymittal/Desktop/ai-30-days/pdf/Resume-ShreyMittal (1).pdf')
 a = fixed_chunks(text)
 b = para_chunks(text)
 

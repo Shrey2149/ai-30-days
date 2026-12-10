@@ -12,20 +12,30 @@ config = types.GenerateContentConfig(
 
 history = []
 
-while True:
-    user = input("You: ")
-    if(user.lower() in ("quit","exit")):
-        break
-    history.append(types.Content(role = "user", parts = [types.Part(text=user)]))
+if __name__ == "__main__":
+    while True:
+        user = input("You: ")
+        if(user.lower() in ("quit","exit")):
+            break
+        history.append(types.Content(role = "user", parts = [types.Part(text=user)]))
 
+        resp = client.models.generate_content(
+            model = "gemini-3.5-flash-lite",
+            contents = history,
+            config = config,
+        )
+        print("Bot: ", resp.text)
+        print("Token Usage: ", resp.usage_metadata.total_token_count)
+        history.append(types.Content(role="model", parts = [types.Part(text=resp.text)])) 
+        #if this is not there then the model will not have the context of things that have been asked by the user 
+
+def ask_llm(prompt,system="You are a precise agent", temperature = 0.2):
     resp = client.models.generate_content(
         model = "gemini-3.5-flash-lite",
-        contents = history,
-        config = config,
+        contents = prompt,
+        config = types.GenerateContentConfig(
+            system_instruction = system,
+            temperature = temperature,
+        ),
     )
-    print("Bot: ", resp.text)
-    print("Token Usage: ", resp.usage_metadata.total_token_count)
-    history.append(types.Content(role="model", parts = [types.Part(text=resp.text)])) 
-    #if this is not there then the model will not have the context of things that have been asked by the user 
-
-
+    return resp.text
