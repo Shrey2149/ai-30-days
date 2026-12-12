@@ -1,0 +1,8 @@
+streamlit
+chromadb
+
+numpy
+pypdf
+
+sentence_transformers
+rank_bm25
