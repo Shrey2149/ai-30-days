@@ -29,13 +29,14 @@ if __name__ == "__main__":
         history.append(types.Content(role="model", parts = [types.Part(text=resp.text)])) 
         #if this is not there then the model will not have the context of things that have been asked by the user 
 
-def ask_llm(prompt,system="You are a precise agent", temperature = 0.2):
+def ask_llm(prompt,system="You are a precise agent", temperature = 0.2,stop=None):
     resp = client.models.generate_content(
         model = "gemini-3.5-flash-lite",
         contents = prompt,
         config = types.GenerateContentConfig(
             system_instruction = system,
             temperature = temperature,
+            stop_sequences = stop
         ),
     )
-    return resp.text
+    return resp.text or ""
